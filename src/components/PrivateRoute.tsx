@@ -16,7 +16,7 @@ export const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
     }
 
     if (!user || user.role !== 'STAFF') {
-        return <Navigate to="/ekklesia/admin" replace />;
+        return <Navigate to="/encheivos/admin" replace />;
     }
 
     return children;

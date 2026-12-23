@@ -1,21 +1,22 @@
-import { Shirt } from 'lucide-react';
+import { Shirt, UtensilsCrossed } from 'lucide-react';
 
 export const HERO_CONFIG: any = {
     STORE: {
         title: "Loja Psalms",
         subtitle: "Vista a identidade do Reino.",
-        gradientDark: "from-blue-900 via-[#0F0014] to-[#0F0014]",
-        gradientLight: "from-blue-600 via-gray-100 to-gray-100",
+        gradientDark: "from-wine-800 via-[#1F0B0E] to-[#1F0B0E]",
+        gradientLight: "from-wine-700 via-cream-100 to-cream-100",
         icon: <Shirt size={48} className="opacity-30" />,
         bgPattern: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1500&q=80"
+    },
+    CANTINA: {
+        title: "Cantina",
+        subtitle: "Veja o cardápio e peça no balcão.",
+        gradientDark: "from-wine-800 via-[#1F0B0E] to-[#1F0B0E]",
+        gradientLight: "from-mustard-500 via-cream-100 to-cream-100",
+        icon: <UtensilsCrossed size={48} className="opacity-30" />,
+        bgPattern: ""
     }
 };
 
 export const MOCK_SIZES = ['P', 'M', 'G', 'GG', 'XG'];
-
-export const maskPhone = (v: string) => {
-    return v.replace(/\D/g, "")
-        .replace(/^(\d{2})(\d)/g, "($1) $2")
-        .replace(/(\d)(\d{4})$/, "$1-$2")
-        .slice(0, 15);
-};

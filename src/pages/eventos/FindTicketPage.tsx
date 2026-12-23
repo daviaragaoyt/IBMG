@@ -32,7 +32,7 @@ export const FindTicketPage = () => {
                         <input
                             type="email"
                             required
-                            className="w-full p-4 rounded-xl bg-[var(--input-bg)] border border-[var(--glass-border)] text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none focus:border-[#007B9C] transition-colors"
+                            className="w-full p-4 rounded-xl bg-(--input-bg) border border-(--glass-border) text-(--text-primary) placeholder-(--text-secondary) focus:outline-hidden focus:border-[#007B9C] transition-colors"
                             placeholder="seu@email.com"
                             value={email}
                             onChange={e => setEmail(e.target.value)}
@@ -45,7 +45,7 @@ export const FindTicketPage = () => {
                             {loading ? 'Buscando...' : 'GERAR QR CODE'}
                         </button>
                     </form>
-                    {error && <p className="text-red-400 text-center mt-4 font-bold bg-red-900/20 p-2 rounded border border-red-500/30">{error}</p>}
+                    {error && <p className="text-red-400 text-center mt-4 font-bold bg-red-900/20 p-2 rounded-sm border border-red-500/30">{error}</p>}
                 </div>
             ) : (
                 <div className="w-full max-w-md mx-auto">

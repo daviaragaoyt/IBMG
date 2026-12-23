@@ -18,15 +18,15 @@ export const EkklesiaDashboard = ({ isLightMode }: any) => {
     }, []);
 
     const theme = {
-        bg: isLightMode ? 'bg-gray-100' : 'bg-[#0F0014]',
+        bg: isLightMode ? 'bg-gray-100' : 'bg-[#1F0B0E]',
         text: isLightMode ? 'text-gray-900' : 'text-white',
-        card: isLightMode ? '#FFFFFF' : '#1A0524',
-        border: isLightMode ? '#E5E7EB' : '#2D0A3D',
+        card: isLightMode ? '#FFFFFF' : '#2B1015',
+        border: isLightMode ? '#E5E7EB' : '#43191F',
         muted: isLightMode ? 'text-gray-500' : 'text-gray-400',
-        chartTooltip: isLightMode ? '#FFFFFF' : '#0F0014'
+        chartTooltip: isLightMode ? '#FBF5EF' : '#1F0B0E'
     };
 
-    if (!data) return <div className={`min-h-screen ${theme.bg} flex items-center justify-center text-2xl font-black text-purple-600 opacity-50`}>CARREGANDO...</div>;
+    if (!data) return <div className={`min-h-screen ${theme.bg} flex items-center justify-center text-2xl font-black text-wine-600 opacity-50`}>CARREGANDO...</div>;
 
     const { salesStats, meetingStats, consolidationCount, manualCount, scannerCount } = data;
 
@@ -43,7 +43,7 @@ export const EkklesiaDashboard = ({ isLightMode }: any) => {
         ];
 
         const ExecCard = ({ children, className = "" }: any) => (
-            <div className={`p-6 rounded-[1.5rem] border shadow-lg relative overflow-hidden ${className}`}
+            <div className={`p-6 rounded-3xl border shadow-lg relative overflow-hidden ${className}`}
                 style={{ backgroundColor: theme.card, borderColor: theme.border, color: isLightMode ? '#1F2937' : '#FFFFFF' }}>
                 {children}
             </div>
@@ -56,7 +56,7 @@ export const EkklesiaDashboard = ({ isLightMode }: any) => {
                 <div>
                     <h3 className={`text-xl font-black mb-4 flex items-center gap-2 opacity-80 ${theme.text}`}><TrendingUp size={20} className="text-green-500" /> Visão Financeira</h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div className="p-6 rounded-[1.5rem] bg-gradient-to-br from-purple-600 to-blue-700 text-white shadow-xl relative overflow-hidden border border-white/10">
+                        <div className="p-6 rounded-3xl bg-linear-to-br from-wine-600 to-blue-700 text-white shadow-xl relative overflow-hidden border border-white/10">
                             <TrendingUp className="absolute top-4 right-4 opacity-30" size={40} />
                             <p className="text-sm font-bold opacity-80 mb-1 uppercase tracking-wider">Total de Vendas</p>
                             <h2 className="text-4xl font-black tracking-tight">
@@ -94,7 +94,7 @@ export const EkklesiaDashboard = ({ isLightMode }: any) => {
                             <p className={`text-xs font-bold uppercase tracking-widest mb-4 ${theme.muted}`}>Reuniões de Staff</p>
                             <div className="flex gap-8 items-end">
                                 <div><span className="text-4xl font-black">{meetingStats?.realizadas || 0}</span><p className="text-[10px] font-bold uppercase text-green-500 mt-1">Realizadas</p></div>
-                                <div className={`w-[1px] h-10 ${isLightMode ? 'bg-gray-300' : 'bg-white/10'}`}></div>
+                                <div className={`w-px h-10 ${isLightMode ? 'bg-gray-300' : 'bg-white/10'}`}></div>
                                 <div><span className={`text-3xl font-bold opacity-40`}>{meetingStats?.agendadas || 0}</span><p className="text-[10px] font-bold uppercase text-orange-400 mt-1">Agendadas</p></div>
                             </div>
                         </ExecCard>
@@ -116,7 +116,7 @@ export const EkklesiaDashboard = ({ isLightMode }: any) => {
                 {/* GRÁFICOS */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <ExecCard>
-                        <h3 className="font-bold mb-6 flex items-center gap-2"><ShoppingBag size={18} className="text-purple-500" /> Composição da Receita</h3>
+                        <h3 className="font-bold mb-6 flex items-center gap-2"><ShoppingBag size={18} className="text-wine-500" /> Composição da Receita</h3>
                         <div className="h-64 w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -153,20 +153,20 @@ export const EkklesiaDashboard = ({ isLightMode }: any) => {
             {/* HEADER COM NAVEGAÇÃO DE ABAS SUPERIOR */}
             <div className={`flex flex-col md:flex-row items-start md:items-end justify-between mb-10 gap-6 border-b pb-6 ${isLightMode ? 'border-gray-200' : 'border-white/5'}`}>
                 <div>
-                    <Link to="/ekklesia/admin" className={`text-xs font-bold transition-colors flex items-center gap-2 mb-3 group ${theme.muted} hover:opacity-100`}>
+                    <Link to="/encheivos/admin" className={`text-xs font-bold transition-colors flex items-center gap-2 mb-3 group ${theme.muted} hover:opacity-100`}>
                         <div className={`p-1.5 rounded-lg transition-colors ${isLightMode ? 'bg-gray-200 group-hover:bg-gray-300' : 'bg-white/5 group-hover:bg-white/10'}`}><ArrowLeft size={14} /></div>
                         Voltar para Admin
                     </Link>
                     <h1 className="text-3xl md:text-4xl font-black tracking-tight">
-                        Dashboard <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-500">Central</span>
+                        Dashboard <span className="text-transparent bg-clip-text bg-linear-to-r from-wine-400 to-blue-500">Central</span>
                     </h1>
                 </div>
 
-                <div className={`p-1.5 rounded-2xl border flex gap-1 shadow-2xl ${isLightMode ? 'bg-white border-gray-200' : 'bg-[#1A0524] border-[#2D0A3D]'}`}>
-                    <button onClick={() => setActiveTab('EVENTS')} className={`px-6 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 uppercase tracking-wider ${activeTab === 'EVENTS' ? 'bg-[#F97316] text-white shadow-lg shadow-orange-900/20 translate-y-[-1px]' : `${theme.muted} hover:opacity-100 hover:bg-gray-50 dark:hover:bg-white/5`}`}>
+                <div className={`p-1.5 rounded-2xl border flex gap-1 shadow-2xl ${isLightMode ? 'bg-white border-gray-200' : 'bg-[#2B1015] border-[#43191F]'}`}>
+                    <button onClick={() => setActiveTab('EVENTS')} className={`px-6 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 uppercase tracking-wider ${activeTab === 'EVENTS' ? 'bg-[#F97316] text-white shadow-lg shadow-orange-900/20 -translate-y-px' : `${theme.muted} hover:opacity-100 hover:bg-gray-50 dark:hover:bg-white/5`}`}>
                         <Activity size={16} /> EVENTOS
                     </button>
-                    <button onClick={() => setActiveTab('EXECUTIVE')} className={`px-6 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 uppercase tracking-wider ${activeTab === 'EXECUTIVE' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-purple-900/20 translate-y-[-1px]' : `${theme.muted} hover:opacity-100 hover:bg-gray-50 dark:hover:bg-white/5`}`}>
+                    <button onClick={() => setActiveTab('EXECUTIVE')} className={`px-6 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 uppercase tracking-wider ${activeTab === 'EXECUTIVE' ? 'bg-[#8B5CF6] text-white shadow-lg shadow-wine-900/20 -translate-y-px' : `${theme.muted} hover:opacity-100 hover:bg-gray-50 dark:hover:bg-white/5`}`}>
                         <LayoutTemplate size={16} /> EXECUTIVO
                     </button>
                 </div>

@@ -1,6 +1,189 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+/* motion-reduce: segue a escolha feita no site (src/lib/movimento.ts) */
+@custom-variant motion-reduce (&:is(.menos-movimento *));
+
+@theme {
+  --color-wine-50: #fbf3f3;
+  --color-wine-100: #f5e1e2;
+  --color-wine-200: #ebc3c6;
+  --color-wine-300: #db9aa0;
+  --color-wine-400: #c46a73;
+  --color-wine-500: #a63d4a;
+  --color-wine-600: #8e2836;
+  --color-wine-700: #7b1e2b;
+  --color-wine-800: #5f1722;
+  --color-wine-900: #45111a;
+
+  --color-mustard-200: #f8ddb0;
+  --color-mustard-300: #f2c77e;
+  --color-mustard-400: #edb45a;
+  --color-mustard-500: #e8a23f;
+  --color-mustard-600: #cf8a2a;
+  --color-mustard-700: #a86c1c;
+
+  --color-cream-50: #fffbf7;
+  --color-cream-100: #fbf5ef;
+  --color-cream-200: #f4e9de;
+
+  /* Cores padrão como eram no Tailwind 3 (as do 4 são mais vibrantes) */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+  --color-cyan-50: #ecfeff;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+  --color-cyan-700: #0e7490;
+  --color-cyan-800: #155e75;
+  --color-cyan-900: #164e63;
+  --color-cyan-950: #083344;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-indigo-900: #312e81;
+  --color-indigo-950: #1e1b4b;
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+  --color-orange-800: #9a3412;
+  --color-orange-900: #7c2d12;
+  --color-orange-950: #431407;
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+  --color-pink-700: #be185d;
+  --color-pink-800: #9d174d;
+  --color-pink-900: #831843;
+  --color-pink-950: #500724;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-yellow-50: #fefce8;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: #422006;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-brush: 'Kaushan Script', cursive;
+
+  --animate-slide-up: slide-up 0.55s cubic-bezier(0.2, 1.1, 0.4, 1);
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 /* --- SEU CSS ORIGINAL --- */
 
@@ -31,6 +214,7 @@ body.light-mode {
   --input-bg: rgba(255, 255, 255, 0.9);
 }
 
+@layer base {
 body {
   font-family: 'Roboto', 'Segoe UI', sans-serif;
   margin: 0;
@@ -42,14 +226,12 @@ body {
   overflow-x: hidden;
   transition: background-color 0.5s ease, color 0.5s ease;
 }
+}
 
 /* Transição global suave para elementos principais */
 .glass-panel,
 .page-title,
 .btn-custom,
-input,
-textarea,
-button,
 .numero-atual-container,
 .bola-historico,
 .config-countdown-container,
@@ -59,6 +241,25 @@ button,
     color 0.5s ease,
     box-shadow 0.5s ease,
     transform 0.2s ease;
+}
+
+/* Em @layer base, para as classes do Tailwind poderem sobrescrever */
+@layer base {
+  input,
+  textarea,
+  button {
+  transition: background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease,
+    transform 0.2s ease;
+}
+
+  /* O Tailwind 4 tirou a mãozinha dos botões; o site conta com ela */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* --- ESTILOS GLOBAIS DE COMPONENTES --- */
@@ -459,4 +660,99 @@ body.light-mode .numero-sorteado-display {
 
 .animate-slide-out-right {
   animation: slideOutRight 0.4s ease-in forwards;
+}
+
+/* ============================================================
+   ANIMAÇÕES DA CONFERÊNCIA (ENCHEI-VOS)
+   ============================================================ */
+
+/* Durante a troca de tema (ver App.tsx) */
+.trocando-tema *,
+.trocando-tema body {
+  transition: none !important;
+}
+
+/* Troca de tema suave: a página antiga esmaece sobre a nova */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.8s;
+  animation-timing-function: ease-in-out;
+}
+
+/* Surge ao rolar a página (componente Revelar) */
+.revelar {
+  opacity: 0;
+  transform: translateY(48px) scale(0.92);
+  transition: opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.revelar.revelado {
+  opacity: 1;
+  transform: none;
+}
+
+/* Título "pintado" da esquerda para a direita */
+@keyframes pincelada {
+  from { clip-path: inset(-30% 100% -30% -10%); }
+  to { clip-path: inset(-30% -10% -30% -10%); }
+}
+.pincelada {
+  animation: pincelada 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+
+/* Círculos que passeiam atrás do vidro da contagem */
+@keyframes passeio-a {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(110%, 45%); }
+  60% { transform: translate(190%, -15%) scale(1.15); }
+  80% { transform: translate(70%, 20%); }
+}
+@keyframes passeio-b {
+  0%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(-120%, -40%) scale(1.1); }
+  65% { transform: translate(-180%, 10%); }
+  85% { transform: translate(-60%, -25%); }
+}
+.passeio-a { animation: passeio-a 16s ease-in-out infinite; }
+.passeio-b { animation: passeio-b 19s ease-in-out infinite; }
+
+/* Anel que chama atenção para o botão de inscrição */
+@keyframes onda-botao {
+  0% { opacity: 0.8; transform: scale(1); }
+  45%, 100% { opacity: 0; transform: scale(1.14, 1.55); }
+}
+.onda-botao { animation: onda-botao 2.8s ease-out infinite; }
+
+/* Ícone do botão de vidro dança quando o mouse passa */
+@keyframes icone-vivo {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(5px) scale(1.25) rotate(-8deg); }
+  60% { transform: translateX(-2px) scale(1.1) rotate(6deg); }
+}
+@media (hover: hover) {
+  a[data-glass-host]:hover svg { animation: icone-vivo 0.8s ease-in-out infinite; }
+}
+
+/* Peças do mosaico */
+@keyframes meia-volta {
+  0%, 30% { transform: rotate(0); }
+  50%, 80% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+@keyframes quicar {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(150%, -110%); }
+}
+.meia-volta { animation: meia-volta 7s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+.pulsar { animation: pulsar 3.6s ease-in-out infinite; }
+.quicar { animation: quicar 5s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+
+.menos-movimento {
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .pincelada, .passeio-a, .passeio-b, .meia-volta, .pulsar, .quicar { animation: none; }
+  a[data-glass-host]:hover svg { animation: none; }
+  .onda-botao { display: none; }
 }

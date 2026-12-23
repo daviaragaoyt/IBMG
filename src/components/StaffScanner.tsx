@@ -110,7 +110,7 @@ export const StaffScanner = () => {
                 </h2>
                 <div className="mt-2">
                     <select
-                        className="w-full p-3 rounded-lg text-gray-800 font-bold border-none outline-none shadow-sm focus:ring-2 focus:ring-pink-300"
+                        className="w-full p-3 rounded-lg text-gray-800 font-bold border-none outline-hidden shadow-xs focus:ring-2 focus:ring-pink-300"
                         value={selectedSpot}
                         onChange={e => setSelectedSpot(e.target.value)}
                     >
@@ -124,7 +124,7 @@ export const StaffScanner = () => {
 
             {/* --- FEEDBACK VISUAL (OVERLAY) --- */}
             {feedback && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
                     <div className={`p-8 rounded-2xl text-center shadow-2xl w-full max-w-sm border-4 transform transition-all scale-100
             ${feedback.status === 'SUCCESS' ? 'bg-white border-green-500' :
                             feedback.status === 'REENTRY' ? 'bg-yellow-50 border-yellow-500' : 'bg-red-50 border-red-500'}`}>
@@ -190,7 +190,7 @@ export const StaffScanner = () => {
                                 </div>
                             )
                         ) : (
-                            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded text-yellow-700 animate-pulse">
+                            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-sm text-yellow-700 animate-pulse">
                                 <p className="font-bold">⚠️ Atenção Staff</p>
                                 <p>Selecione seu local no topo para liberar a câmera.</p>
                             </div>
@@ -204,7 +204,7 @@ export const StaffScanner = () => {
                             <div className="space-y-2">
                                 {recentScans.length === 0 && <p className="text-gray-400 text-sm italic text-center py-4">Nenhum registro recente.</p>}
                                 {recentScans.map((scan, idx) => (
-                                    <div key={idx} className="bg-white p-3 rounded-lg border border-gray-100 shadow-sm flex justify-between items-center animate-fade-in">
+                                    <div key={idx} className="bg-white p-3 rounded-lg border border-gray-100 shadow-xs flex justify-between items-center animate-fade-in">
                                         <div className="flex items-center gap-2">
                                             <div className={`w-2 h-2 rounded-full ${scan.status === 'SUCCESS' ? 'bg-green-500' : 'bg-yellow-500'}`}></div>
                                             <span className="font-bold text-gray-700 text-sm truncate max-w-[150px]">{scan.name}</span>
@@ -224,7 +224,7 @@ export const StaffScanner = () => {
                     <div className="flex flex-col gap-4">
                         <div className="flex gap-2">
                             <input
-                                className="flex-1 p-4 border rounded-xl bg-white shadow-sm focus:ring-2 focus:ring-pink-300 outline-none"
+                                className="flex-1 p-4 border rounded-xl bg-white shadow-xs focus:ring-2 focus:ring-pink-300 outline-hidden"
                                 placeholder="Digite o nome..."
                                 onChange={e => setSearchTerm(e.target.value)}
                             />
@@ -236,13 +236,13 @@ export const StaffScanner = () => {
                         <div className="space-y-2 mt-2">
                             {searchResults.map(p => (
                                 <button key={p.id} onClick={() => handleTrack(p.id)}
-                                    className="w-full p-4 bg-white border border-gray-100 rounded-xl text-left shadow-sm hover:bg-pink-50 flex justify-between items-center group transition-colors">
+                                    className="w-full p-4 bg-white border border-gray-100 rounded-xl text-left shadow-xs hover:bg-pink-50 flex justify-between items-center group transition-colors">
                                     <div>
                                         <div className="font-bold text-gray-800 group-hover:text-[#c95e89]">{p.name}</div>
                                         <div className="text-xs text-gray-400">{p.email || 'Sem e-mail'}</div>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <span className={`text-[10px] px-2 py-1 rounded font-bold uppercase ${p.type === 'MEMBER' ? 'bg-gray-100 text-gray-500' : 'bg-orange-100 text-orange-500'}`}>
+                                        <span className={`text-[10px] px-2 py-1 rounded-sm font-bold uppercase ${p.type === 'MEMBER' ? 'bg-gray-100 text-gray-500' : 'bg-orange-100 text-orange-500'}`}>
                                             {p.type === 'MEMBER' ? 'Membro' : 'Visitante'}
                                         </span>
                                         <div className="bg-gray-100 p-2 rounded-full text-gray-400 group-hover:bg-[#c95e89] group-hover:text-white transition-colors">
@@ -260,14 +260,14 @@ export const StaffScanner = () => {
 
                 {/* --- MODO NOVO CADASTRO --- */}
                 {mode === 'REGISTER' && (
-                    <form onSubmit={handleRegister} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-5 animate-fade-in">
+                    <form onSubmit={handleRegister} className="bg-white p-6 rounded-2xl shadow-xs border border-gray-100 flex flex-col gap-5 animate-fade-in">
                         <h3 className="font-bold text-gray-700 border-b pb-3 text-lg">Cadastro Rápido</h3>
 
                         <div>
                             <label className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1 block">Nome Completo</label>
                             <input
                                 required
-                                className="w-full p-4 border rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#c95e89] outline-none transition-all font-bold text-gray-800"
+                                className="w-full p-4 border rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#c95e89] outline-hidden transition-all font-bold text-gray-800"
                                 placeholder="Ex: Carlos Oliveira"
                                 value={regName}
                                 onChange={e => setRegName(e.target.value)}
@@ -278,7 +278,7 @@ export const StaffScanner = () => {
                             <label className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1 block">E-mail (Opcional)</label>
                             <input
                                 type="email"
-                                className="w-full p-4 border rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#c95e89] outline-none transition-all"
+                                className="w-full p-4 border rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#c95e89] outline-hidden transition-all"
                                 placeholder="email@exemplo.com"
                                 value={regEmail}
                                 onChange={e => setRegEmail(e.target.value)}
@@ -304,13 +304,13 @@ export const StaffScanner = () => {
                         <button
                             type="submit"
                             disabled={loadingReg || !selectedSpot}
-                            className="mt-4 bg-gradient-to-r from-[#59353e] to-[#c95e89] text-white p-4 rounded-xl font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="mt-4 bg-linear-to-r from-[#59353e] to-[#c95e89] text-white p-4 rounded-xl font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {loadingReg ? 'Salvando...' : <><Save size={20} /> Salvar e Dar Entrada</>}
                         </button>
 
                         {!selectedSpot && (
-                            <p className="text-xs text-red-500 text-center font-bold bg-red-50 p-2 rounded">⚠️ Selecione um local no topo primeiro.</p>
+                            <p className="text-xs text-red-500 text-center font-bold bg-red-50 p-2 rounded-sm">⚠️ Selecione um local no topo primeiro.</p>
                         )}
                     </form>
                 )}

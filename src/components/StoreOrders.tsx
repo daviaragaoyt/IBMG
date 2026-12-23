@@ -44,10 +44,9 @@ export const StoreOrders = () => {
         }
     };
 
-    // --- 3. SEPARAÇÃO (ONLINE vs BALCÃO) ---
-    // Online = PIX (Feito pelo App)
-    // Balcão = MONEY ou CREDIT (Feito pela Staff)
-    const onlineOrders = orders.filter(o => o.paymentMethod === 'PIX' && o.status !== 'DELIVERED' && o.status !== 'CANCELED');
+    // --- 3. SEPARAÇÃO POR FORMA DE PAGAMENTO ---
+    // Todas as vendas são registradas pelo staff no balcão
+    const pixOrders = orders.filter(o => o.paymentMethod === 'PIX' && o.status !== 'DELIVERED' && o.status !== 'CANCELED');
     const counterOrders = orders.filter(o => o.paymentMethod !== 'PIX' && o.status !== 'DELIVERED' && o.status !== 'CANCELED');
 
     // --- COMPONENTE DE CARD (Visual) ---
@@ -60,7 +59,7 @@ export const StoreOrders = () => {
                     <div>
                         <div className="flex items-center gap-2">
                             <h3 className="font-bold text-white text-lg">#{order.orderCode}</h3>
-                            <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider ${isPaid ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
+                            <span className={`text-[10px] px-2 py-0.5 rounded-sm font-bold uppercase tracking-wider ${isPaid ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
                                 {isPaid ? 'PAGO' : 'PENDENTE'}
                             </span>
                         </div>
@@ -68,13 +67,13 @@ export const StoreOrders = () => {
                             <User size={14} />
                             <span className="font-medium">{order.buyerName || 'Cliente Balcão'}</span>
                             {/* Mostra se é MEMBRO ou VISITANTE */}
-                            <span className={`text-[10px] px-1.5 rounded border ${order.buyerType === 'MEMBER' ? 'border-purple-500 text-purple-400' : 'border-gray-600 text-gray-500'}`}>
+                            <span className={`text-[10px] px-1.5 rounded-sm border ${order.buyerType === 'MEMBER' ? 'border-wine-500 text-wine-400' : 'border-gray-600 text-gray-500'}`}>
                                 {order.buyerType === 'MEMBER' ? 'MEMBRO' : 'VISITANTE'}
                             </span>
                         </div>
                     </div>
                     <div className="text-right">
-                        <span className="block font-black text-xl text-purple-400">{formatCurrency(order.total)}</span>
+                        <span className="block font-black text-xl text-wine-400">{formatCurrency(order.total)}</span>
                         <span className="text-[10px] text-gray-500 uppercase font-bold tracking-widest">{order.paymentMethod}</span>
                     </div>
                 </div>
@@ -86,7 +85,7 @@ export const StoreOrders = () => {
                             <span className="flex items-center gap-2">
                                 <span className="font-bold text-white">{item.quantity}x</span>
                                 {item.product?.name || item.name}
-                                {item.size && <span className="bg-white/20 px-1.5 rounded textxs font-bold">{item.size}</span>}
+                                {item.size && <span className="bg-white/20 px-1.5 rounded-sm textxs font-bold">{item.size}</span>}
                             </span>
                         </div>
                     ))}
@@ -108,7 +107,7 @@ export const StoreOrders = () => {
                         <button
                             onClick={() => handleAction('deliver', order.orderCode)}
                             disabled={loading}
-                            className="flex-1 bg-purple-600 hover:bg-purple-500 text-white rounded-lg font-bold flex items-center justify-center gap-2 text-xs uppercase tracking-wide transition-colors"
+                            className="flex-1 bg-wine-600 hover:bg-wine-500 text-white rounded-lg font-bold flex items-center justify-center gap-2 text-xs uppercase tracking-wide transition-colors"
                         >
                             <Package size={16} /> Entregar Pedido
                         </button>
@@ -131,7 +130,7 @@ export const StoreOrders = () => {
         <div className="w-full h-full bg-[#0a0a0a] overflow-y-auto custom-scrollbar">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 p-4">
 
-                {/* COLUNA 1: ONLINE (PIX/APP) */}
+                {/* COLUNA 1: PIX NO BALCÃO */}
                 <div className="bg-[#111] p-4 rounded-2xl border border-gray-800 min-h-[500px]">
                     <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-800">
                         <h2 className="font-bold text-gray-300 uppercase tracking-wider text-sm flex items-center gap-2">
@@ -139,28 +138,28 @@ export const StoreOrders = () => {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
                             </span>
-                            Pedidos Online ({onlineOrders.length})
+                            Pix no balcão ({pixOrders.length})
                         </h2>
                     </div>
 
                     <div className="space-y-4">
-                        {onlineOrders.length === 0 ? (
+                        {pixOrders.length === 0 ? (
                             <div className="text-center py-20 opacity-30">
                                 <ShoppingBag className="mx-auto mb-3 w-12 h-12" />
-                                <p className="italic">Nenhum pedido online aguardando.</p>
+                                <p className="italic">Nenhum pedido no Pix.</p>
                             </div>
                         ) : (
-                            onlineOrders.map(order => <OrderCard key={order.id} order={order} />)
+                            pixOrders.map(order => <OrderCard key={order.id} order={order} />)
                         )}
                     </div>
                 </div>
 
-                {/* COLUNA 2: BALCÃO (STAFF) */}
+                {/* COLUNA 2: DINHEIRO / CARTÃO */}
                 <div className="bg-[#111] p-4 rounded-2xl border border-gray-800 min-h-[500px]">
                     <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-800">
                         <h2 className="font-bold text-gray-300 uppercase tracking-wider text-sm flex items-center gap-2">
                             <div className="w-2 h-2 rounded-full bg-orange-500" />
-                            Fila do Balcão ({counterOrders.length})
+                            Dinheiro / Cartão ({counterOrders.length})
                         </h2>
                     </div>
 
@@ -168,7 +167,7 @@ export const StoreOrders = () => {
                         {counterOrders.length === 0 ? (
                             <div className="text-center py-20 opacity-30">
                                 <Clock className="mx-auto mb-3 w-12 h-12" />
-                                <p className="italic">Fila do balcão vazia.</p>
+                                <p className="italic">Nenhum pedido em dinheiro ou cartão.</p>
                             </div>
                         ) : (
                             counterOrders.map(order => <OrderCard key={order.id} order={order} />)

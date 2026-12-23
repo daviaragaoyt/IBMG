@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '../../services/api';
 import { ScreenLayout, formatCurrency, formatPhone } from './StaffShared';
 import { StoreOrders } from '../StoreOrders';
-import { ShoppingBag, LayoutDashboard, DollarSign, XCircle, RefreshCw, Link as LinkIcon } from 'lucide-react';
+import { ShoppingBag, LayoutDashboard, DollarSign, XCircle, RefreshCw } from 'lucide-react';
 
 export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, addToast, onLogout, theme }: any) => {
     const [mode, setMode] = useState<'POS' | 'ORDERS'>('POS');
@@ -17,10 +17,7 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
     const isCantina = false;
     const accentColor = '#06B6D4';
     const Icon = ShoppingBag;
-    const [buyerEmail, setBuyerEmail] = useState('');
-    const [buyerCPF, setBuyerCPF] = useState('');
     const [buyerPhone, setBuyerPhone] = useState('');
-    const [generateLink, setGenerateLink] = useState(false); // Toggle para decidir se quer link ou apenas registro
 
     // Carregar produtos baseados na categoria do departamento
     useEffect(() => {
@@ -42,41 +39,26 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
         if (cart.length === 0) return addToast("Carrinho vazio!", 'warning');
         if (!paymentMethod) return addToast("Escolha o pagamento", 'warning');
 
-        // Validação para cobrança online
-        if (generateLink && (!buyerEmail || !buyerCPF)) {
-            return addToast("E-mail e CPF são obrigatórios para gerar link.", 'warning');
-        }
-
         try {
             setLoading(true);
             const saleData = {
                 items: cart.map(item => ({ productId: item.id, quantity: item.quantity, price: item.price })),
                 paymentMethod,
                 name: buyerName || 'Balcão',
-                email: generateLink ? buyerEmail : undefined, // Se não tiver email, o backend trata como balcão
-                cpf: generateLink ? buyerCPF : undefined,
                 phone: buyerPhone, // Adicionado telefone
                 manualType: 'VISITOR'
             };
 
-            const response = await api.createOrder(saleData);
+            await api.createOrder(saleData);
 
-            // Se o backend gerou um link de pagamento (Mercado Pago)
-            if (response.pixData?.url) {
-                window.open(response.pixData.url, '_blank');
-            }
-
-            addToast(generateLink ? "Link gerado com sucesso!" : "Venda registrada!", 'success');
+            addToast("Venda registrada!", 'success');
 
             // Limpeza
             setCart([]);
             setBuyerName('');
-            setBuyerEmail('');
-            setBuyerCPF('');
             setBuyerPhone('');
             setPaymentMethod('');
             setIsCheckout(false);
-            setGenerateLink(false);
         } catch (error: any) {
             addToast(error.message, 'error');
         } finally {
@@ -124,7 +106,7 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
                                 console.log(hasStock)
 
                                 return (
-                                    <div key={p.id} className="relative bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border-b-4 border-gray-200 dark:border-gray-700 flex flex-col items-center min-h-[140px]">
+                                    <div key={p.id} className="relative bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-xs border-b-4 border-gray-200 dark:border-gray-700 flex flex-col items-center min-h-[140px]">
                                         <span className="font-bold text-xs text-center uppercase mb-2 text-gray-700 dark:text-gray-300 line-clamp-2">{p.name}</span>
 
                                         {/* Preço */}
@@ -172,7 +154,7 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
 
                         {/* Barra de Checkout Flutuante */}
                         {cart.length > 0 && (
-                            <div className="absolute bottom-0 left-0 w-full bg-white dark:bg-gray-900 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] rounded-t-[2rem] p-6 z-30 border-t border-gray-200 dark:border-gray-800 animate-slide-up">
+                            <div className="absolute bottom-0 left-0 w-full bg-white dark:bg-gray-900 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] rounded-t-4xl p-6 z-30 border-t border-gray-200 dark:border-gray-800 animate-slide-up">
                                 <div className="flex justify-between items-center">
                                     <div>
                                         <p className="text-xs font-bold text-gray-400 uppercase">Total a Receber</p>
@@ -193,7 +175,7 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
 
                         {/* Modal de Finalização de Pagamento */}
                         {isCheckout && (
-                            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4 animate-fade-in">
+                            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4 animate-fade-in">
                                 <div className="bg-white dark:bg-gray-900 w-full max-w-sm rounded-t-[2.5rem] md:rounded-[2.5rem] p-8 shadow-2xl animate-slide-up border border-white/10 overflow-y-auto max-h-[90vh] custom-scrollbar">
                                     <div className="flex justify-between items-center mb-6">
                                         <h3 className="text-xl font-black text-gray-800 dark:text-white flex items-center gap-2">
@@ -204,39 +186,10 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
                                         </button>
                                     </div>
 
-                                    {/* Botão de Toggle para Gerar Link */}
-                                    <button
-                                        onClick={() => setGenerateLink(!generateLink)}
-                                        className={`w-full mb-6 p-3 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-2 transition-all ${generateLink ? 'border-blue-500 bg-blue-500/10 text-blue-500' : 'border-gray-200 dark:border-gray-700 text-gray-400'}`}
-                                    >
-                                        <LinkIcon size={16} />
-                                        {generateLink ? 'GERAR LINK DE PAGAMENTO (ONLINE)' : 'REGISTRAR VENDA LOCAL (BALCÃO)'}
-                                    </button>
-
-                                    {generateLink && (
-                                        <div className="bg-blue-500/10 p-4 rounded-xl mb-4 border border-blue-500/20">
-                                            <p className="text-[10px] text-blue-500 mb-2 font-bold uppercase">Dados do Cliente (Obrigatório para Link)</p>
-                                            <input
-                                                type="email"
-                                                placeholder="E-mail do Cliente"
-                                                className="w-full p-3 mb-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-bold outline-none text-xs text-gray-900 dark:text-white"
-                                                value={buyerEmail}
-                                                onChange={e => setBuyerEmail(e.target.value)}
-                                            />
-                                            <input
-                                                type="text"
-                                                placeholder="CPF do Cliente"
-                                                className="w-full p-3 mb-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-bold outline-none text-xs text-gray-900 dark:text-white"
-                                                value={buyerCPF}
-                                                onChange={e => setBuyerCPF(e.target.value)}
-                                            />
-                                        </div>
-                                    )}
-
                                     <input
                                         type="text"
                                         placeholder="Nome do Cliente (Opcional)"
-                                        className="w-full p-4 mb-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-bold outline-none focus:ring-2 focus:ring-green-500 text-gray-900 dark:text-white"
+                                        className="w-full p-4 mb-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-bold outline-hidden focus:ring-2 focus:ring-green-500 text-gray-900 dark:text-white"
                                         value={buyerName}
                                         onChange={e => setBuyerName(e.target.value)}
                                     />
@@ -244,7 +197,7 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
                                     <input
                                         type="tel"
                                         placeholder="Telefone (WhatsApp) - Opcional"
-                                        className="w-full p-4 mb-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-bold outline-none focus:ring-2 focus:ring-green-500 text-gray-900 dark:text-white"
+                                        className="w-full p-4 mb-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-bold outline-hidden focus:ring-2 focus:ring-green-500 text-gray-900 dark:text-white"
                                         value={buyerPhone}
                                         onChange={e => setBuyerPhone(formatPhone(e.target.value))}
                                         maxLength={15}
@@ -267,7 +220,7 @@ export const StoreScreen = ({ user, checkpoints, selectedSpot, setSelectedSpot, 
                                         disabled={!paymentMethod || loading}
                                         className="w-full py-4 bg-green-600 hover:bg-green-500 text-white rounded-xl font-black shadow-lg disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 transition-all text-lg flex items-center justify-center"
                                     >
-                                        {loading ? <RefreshCw className="animate-spin" size={24} /> : (generateLink ? 'GERAR LINK' : 'CONFIRMAR VENDA')}
+                                        {loading ? <RefreshCw className="animate-spin" size={24} /> : 'CONFIRMAR VENDA'}
                                     </button>
                                 </div>
                             </div>

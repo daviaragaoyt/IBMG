@@ -58,10 +58,6 @@ export const api = {
         body: data instanceof FormData ? data : JSON.stringify(data)
     }),
 
-    // Status e Pagamento
-    checkPaymentStatus: (paymentId: string) => request(`/orders/check-status/${paymentId}`),
-    checkPayment: (paymentId: string, _saleId?: string) => request(`/orders/check-status/${paymentId}`),
-
     // Staff / Auditoria de Pedidos
     getPendingOrders: () => request('/orders/pending'),
     payOrder: (orderCode: string) => request('/orders/pay', { method: 'POST', body: JSON.stringify({ orderCode }) }),

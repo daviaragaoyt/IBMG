@@ -18,11 +18,11 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
 
     // --- TEMA (Mesmo da Home) ---
     const theme = {
-        pageBg: isLightMode ? '#FFFFFF' : '#0F0014',
+        pageBg: isLightMode ? '#FBF5EF' : '#1F0B0E',
         text: isLightMode ? '#1A1A1A' : '#FFFFFF',
-        brandGradient: 'linear-gradient(135deg, #A800E0, #FF3D00)',
+        brandGradient: 'linear-gradient(135deg, #7B1E2B, #E8A23F)',
         inputBg: isLightMode ? '#F9FAFB' : 'rgba(255,255,255,0.05)',
-        inputBorder: isLightMode ? '#E5E7EB' : '#2D0A3D',
+        inputBorder: isLightMode ? '#E5E7EB' : '#43191F',
     };
 
     useEffect(() => {
@@ -73,7 +73,7 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
 
             {/* --- BOTÃO VOLTAR (CORRIGIDO) --- */}
             {/* Agora com tamanho fixo (w-12 h-12) para garantir que seja uma bolinha */}
-            <Link to="/ekklesia"
+            <Link to="/encheivos"
                 className="fixed top-24 left-6 z-150 flex items-center justify-center w-12 h-12 rounded-full shadow-lg transition-all duration-300 border hover:scale-110 active:scale-95 group"
                 style={{
                     backgroundColor: isLightMode ? '#FFFFFF' : 'rgba(255,255,255,0.1)',
@@ -90,7 +90,7 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
                 // --- TELA DE BUSCA ---
                 <div className="w-full max-w-md animate-fade-in-up relative z-10">
                     <div className="text-center mb-10">
-                        <div className="inline-flex items-center justify-center w-24 h-24 rounded-[2rem] mb-6 shadow-2xl shadow-purple-500/30"
+                        <div className="inline-flex items-center justify-center w-24 h-24 rounded-4xl mb-6 shadow-2xl shadow-wine-500/30"
                             style={{ background: theme.brandGradient }}>
                             <Search size={40} className="text-white" />
                         </div>
@@ -100,7 +100,7 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
 
                     <form onSubmit={handleSearch} className="flex flex-col gap-4">
                         <input type="email" required placeholder="seu@email.com"
-                            className="w-full p-6 rounded-3xl border-2 outline-none font-bold text-xl text-center transition-all focus:border-purple-500 focus:scale-[1.02] shadow-sm backdrop-blur-sm"
+                            className="w-full p-6 rounded-3xl border-2 outline-hidden font-bold text-xl text-center transition-all focus:border-wine-500 focus:scale-[1.02] shadow-xs backdrop-blur-xs"
                             style={{ backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }}
                             value={email} onChange={e => setEmail(e.target.value)} />
 
@@ -116,7 +116,7 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
                 <div className="w-full max-w-[360px] animate-flip-in-y relative group perspective-1000 z-10 flex flex-col items-center">
 
                     {/* Brilho Suave atrás do Ticket */}
-                    <div className="absolute top-4 left-4 right-4 bottom-20 bg-gradient-to-b from-purple-600 to-orange-600 rounded-[3rem] blur-2xl opacity-15 group-hover:opacity-25 transition-opacity duration-700"></div>
+                    <div className="absolute top-4 left-4 right-4 bottom-20 bg-linear-to-b from-wine-600 to-orange-600 rounded-[3rem] blur-2xl opacity-15 group-hover:opacity-25 transition-opacity duration-700"></div>
 
                     <div className="relative w-full rounded-[2.5rem] overflow-hidden shadow-2xl bg-white transform transition-transform duration-500 hover:scale-[1.01]">
 
@@ -124,12 +124,12 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
                         <div className="relative h-60 flex flex-col items-center justify-center p-6 text-center overflow-hidden"
                             style={{ background: theme.brandGradient }}>
 
-                            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent"></div>
+                            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,white,transparent)]"></div>
                             <div className="absolute top-5 w-12 h-2 bg-black/20 rounded-full backdrop-blur-md border border-white/10"></div>
 
                             <h1 className="relative z-10 text-white font-black text-5xl tracking-wide drop-shadow-lg mt-6"
                                 style={{ fontFamily: 'Inter, sans-serif' }}>
-                                EKKLESIA
+                                ENCHEI-VOS
                             </h1>
                             <div className="relative z-10 mt-2">
                                 <span className="bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-[0.3em]">
@@ -142,7 +142,7 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
                         <div className="bg-white px-6 pt-10 pb-8 flex flex-col items-center relative z-10">
 
                             <div className={`absolute -top-5 shadow-lg border-[3px] border-white px-5 py-2 rounded-xl flex items-center gap-2 transform -translate-y-1/2
-                                            ${user.type === 'VISITOR' ? 'bg-orange-500' : 'bg-purple-600'}`}>
+                                            ${user.type === 'VISITOR' ? 'bg-orange-500' : 'bg-wine-600'}`}>
                                 {user.type === 'VISITOR' ? <Sparkles size={16} className="text-white" /> : <CheckCircle2 size={16} className="text-white" />}
                                 <span className="text-white font-bold text-xs uppercase tracking-wider">
                                     {user.type === 'VISITOR' ? 'Visitante' : 'Membro'}
@@ -161,13 +161,13 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
 
                             <div className="pt-6 flex flex-col items-center w-full">
                                 <p className="text-[9px] font-bold text-gray-300 uppercase tracking-[0.2em] mb-4">Acesso Liberado</p>
-                                <div className="p-2 bg-white border border-gray-100 rounded-xl shadow-sm">
+                                <div className="p-2 bg-white border border-gray-100 rounded-xl shadow-xs">
                                     <QRCode value={user.id} size={140} />
                                 </div>
                                 <p className="text-[9px] text-gray-300 mt-3 font-mono tracking-widest">{user.id.split('-')[0].toUpperCase()}</p>
                             </div>
 
-                            <button onClick={() => window.print()} className="mt-6 w-full py-3.5 rounded-xl font-bold text-xs bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-purple-600 transition-all flex items-center justify-center gap-2 border border-gray-100">
+                            <button onClick={() => window.print()} className="mt-6 w-full py-3.5 rounded-xl font-bold text-xs bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-wine-600 transition-all flex items-center justify-center gap-2 border border-gray-100">
                                 <Download size={14} /> BAIXAR CREDENCIAL
                             </button>
                         </div>
@@ -176,7 +176,7 @@ export const EkklesiaCredential = ({ isLightMode }: EventoProps) => {
                     {/* Botão de Nova Busca */}
                     <button
                         onClick={() => setUser(null)}
-                        className="mt-8 flex items-center gap-3 px-6 py-3 rounded-full font-bold text-sm transition-all duration-300 group hover:scale-105 active:scale-95 border backdrop-blur-sm"
+                        className="mt-8 flex items-center gap-3 px-6 py-3 rounded-full font-bold text-sm transition-all duration-300 group hover:scale-105 active:scale-95 border backdrop-blur-xs"
                         style={{
                             backgroundColor: theme.inputBg,
                             color: theme.text,

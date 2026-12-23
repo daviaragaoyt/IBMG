@@ -49,13 +49,13 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
 
     // --- TEMA DINÂMICO (Corrige o erro do isLightMode não usado) ---
     const theme = {
-        bg: isLightMode ? 'bg-gray-50' : 'bg-[#0F0014]',
+        bg: isLightMode ? 'bg-gray-50' : 'bg-[#1F0B0E]',
         text: isLightMode ? 'text-gray-900' : 'text-white',
-        cardBg: isLightMode ? 'bg-white' : 'bg-[#1A0524]',
-        cardBorder: isLightMode ? 'border-gray-200' : 'border-[#2D0A3D]',
+        cardBg: isLightMode ? 'bg-white' : 'bg-[#2B1015]',
+        cardBorder: isLightMode ? 'border-gray-200' : 'border-[#43191F]',
         mutedText: isLightMode ? 'text-gray-500' : 'text-gray-400',
-        chartGrid: isLightMode ? '#E5E7EB' : '#2D0A3D',
-        chartTooltipBg: isLightMode ? '#FFFFFF' : '#1A0524',
+        chartGrid: isLightMode ? '#E5E7EB' : '#43191F',
+        chartTooltipBg: isLightMode ? '#FFFFFF' : '#2B1015',
         chartTooltipBorder: isLightMode ? '#E5E7EB' : '#4c1d95',
         chartText: isLightMode ? '#374151' : '#FFFFFF',
         buttonInactive: isLightMode ? 'bg-white text-gray-500 border-gray-200 hover:bg-gray-100' : 'bg-[#15041D] text-gray-400 border-white/10 hover:bg-white/5'
@@ -63,7 +63,7 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
 
     // --- COMPONENTES VISUAIS INTERNOS (Usam o tema) ---
     const Card = ({ children, className = "" }: any) => (
-        <div className={`relative flex flex-col items-center justify-center p-6 rounded-[1.5rem] border shadow-sm transition-all duration-300 ${theme.cardBg} ${theme.cardBorder} ${theme.text} ${className}`}>
+        <div className={`relative flex flex-col items-center justify-center p-6 rounded-3xl border shadow-xs transition-all duration-300 ${theme.cardBg} ${theme.cardBorder} ${theme.text} ${className}`}>
             {children}
         </div>
     );
@@ -74,7 +74,7 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
 
         const colorClass = {
             blue: 'text-blue-500', green: 'text-green-500', orange: 'text-orange-500',
-            purple: 'text-purple-500', indigo: 'text-indigo-500', emerald: 'text-emerald-500'
+            purple: 'text-wine-500', indigo: 'text-indigo-500', emerald: 'text-emerald-500'
         }[color as string] || 'text-gray-500';
 
         return (
@@ -238,7 +238,7 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
     const genderData = [{ name: 'Homens', value: stats.gender.M }, { name: 'Mulheres', value: stats.gender.F }];
     const ageData = [{ name: 'Crianças', value: stats.age.CRIANCA, fill: COLORS.kids }, { name: 'Jovens', value: stats.age.JOVEM, fill: '#F59E0B' }, { name: 'Adultos', value: stats.age.ADULTO, fill: COLORS.adult }];
 
-    if (loading || !localData) return <div className={`min-h-screen ${theme.bg} flex items-center justify-center`}><RefreshCw className="animate-spin text-purple-600" size={32} /></div>;
+    if (loading || !localData) return <div className={`min-h-screen ${theme.bg} flex items-center justify-center`}><RefreshCw className="animate-spin text-wine-600" size={32} /></div>;
 
     return (
         <div className={`w-full min-h-screen ${theme.bg} ${theme.text} overflow-x-hidden transition-colors duration-300`}>
@@ -249,14 +249,14 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
                 {/* --- HEADER --- */}
                 <div className="flex flex-col gap-6 mb-8">
                     <div className="flex items-center gap-4">
-                        <Link to="/ekklesia/admin" className={`w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl border ${theme.cardBorder} ${theme.cardBg} hover:opacity-80 transition-all group shrink-0`}>
+                        <Link to="/encheivos/admin" className={`w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl border ${theme.cardBorder} ${theme.cardBg} hover:opacity-80 transition-all group shrink-0`}>
                             <ArrowLeft size={20} className={`${theme.text} group-hover:-translate-x-1 transition-transform`} />
                         </Link>
                         <div className="flex flex-col">
                             <h1 className="text-2xl md:text-4xl font-black uppercase tracking-tight truncate">
                                 Dashboard <span className="text-[#A855F7]">Eventos</span>
                             </h1>
-                            <span className={`text-sm md:text-base font-bold ${theme.mutedText}`}>Total Geral da Conferência: <span className="text-purple-500">{localData?.totalEventEntrance || 0} Pessoas</span></span>
+                            <span className={`text-sm md:text-base font-bold ${theme.mutedText}`}>Total Geral da Conferência: <span className="text-wine-500">{localData?.totalEventEntrance || 0} Pessoas</span></span>
                         </div>
 
                     </div>
@@ -272,7 +272,7 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
                                     <button
                                         key={tab.id}
                                         onClick={() => setActiveTab(tab.id as any)}
-                                        className={`px-4 py-2 md:px-5 md:py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${activeTab === tab.id ? `${isLightMode ? 'bg-white' : 'bg-[#2D0A3D]'} ${tab.color} shadow-sm border ${theme.cardBorder}` : `${theme.mutedText} hover:opacity-100`}`}
+                                        className={`px-4 py-2 md:px-5 md:py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${activeTab === tab.id ? `${isLightMode ? 'bg-white' : 'bg-[#43191F]'} ${tab.color} shadow-xs border ${theme.cardBorder}` : `${theme.mutedText} hover:opacity-100`}`}
                                     >
                                         <tab.icon size={16} className={activeTab === tab.id ? tab.color : 'opacity-70'} />
                                         {tab.label}
@@ -281,7 +281,7 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
                             </div>
                         </div>
 
-                        <div className={`w-[1px] h-10 ${isLightMode ? 'bg-gray-300' : 'bg-white/10'} hidden lg:block`}></div>
+                        <div className={`w-px h-10 ${isLightMode ? 'bg-gray-300' : 'bg-white/10'} hidden lg:block`}></div>
 
                         <div className="w-full lg:w-auto overflow-x-auto no-scrollbar">
                             <div className="flex gap-2 min-w-max">
@@ -292,7 +292,7 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
                                         <button
                                             key={day}
                                             onClick={() => setSelectedDay(day)}
-                                            className={`w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center text-sm font-black transition-all border shrink-0 ${isSelected ? 'bg-purple-600 border-purple-600 text-white shadow-lg scale-105' : theme.buttonInactive}`}
+                                            className={`w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center text-sm font-black transition-all border shrink-0 ${isSelected ? 'bg-wine-600 border-wine-600 text-white shadow-lg scale-105' : theme.buttonInactive}`}
                                         >
                                             {dayNumber}
                                         </button>
@@ -307,25 +307,25 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
                 {activeTab === 'LIVE' && (
                     <div className="space-y-6 animate-slide-up">
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
-                            <div className={`col-span-1 p-6 md:p-8 rounded-[1.5rem] flex flex-col items-center justify-center text-center shadow-2xl relative overflow-hidden h-56 md:h-64 border ${theme.cardBorder}`} style={{ background: 'linear-gradient(135deg, #EF4444 0%, #F97316 100%)' }}>
+                            <div className={`col-span-1 p-6 md:p-8 rounded-3xl flex flex-col items-center justify-center text-center shadow-2xl relative overflow-hidden h-56 md:h-64 border ${theme.cardBorder}`} style={{ background: 'linear-gradient(135deg, #EF4444 0%, #F97316 100%)' }}>
                                 <Crown size={180} className="absolute -top-10 -right-10 text-white opacity-20" />
                                 <span className="text-xs font-bold uppercase tracking-widest mb-2 opacity-90 flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full text-white"><CalendarDays size={12} /> Total do Evento</span>
-                                <span className="text-7xl md:text-8xl font-black tracking-tighter drop-shadow-sm text-white">{localData?.totalEventEntrance || stats.totalEntrance}</span>
+                                <span className="text-7xl md:text-8xl font-black tracking-tighter drop-shadow-xs text-white">{localData?.totalEventEntrance || stats.totalEntrance}</span>
                                 <div className="mt-4 px-4 py-1.5 bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-[10px] font-black uppercase tracking-widest text-white">Check-ins Acumulados</div>
                             </div>
 
 
-                            <Card className="h-56 md:h-64 justify-around py-8">
+                            <Card className="h-56 md:h-64 justify-around! py-8">
                                 <div className="w-full px-6"><div className="flex justify-between mb-2"><span className={`text-xs font-bold ${theme.mutedText}`}>VISITANTES</span><span className="font-black text-orange-500">{stats.visitors}</span></div><div className={`h-2 ${isLightMode ? 'bg-gray-200' : 'bg-white/5'} rounded-full overflow-hidden`}><div className="h-full bg-orange-500 rounded-full" style={{ width: `${(stats.visitors / (stats.totalEntrance || 1)) * 100}%` }}></div></div></div>
-                                <div className="w-full px-6"><div className="flex justify-between mb-2"><span className={`text-xs font-bold ${theme.mutedText}`}>MEMBROS</span><span className="font-black text-purple-500">{stats.members}</span></div><div className={`h-2 ${isLightMode ? 'bg-gray-200' : 'bg-white/5'} rounded-full overflow-hidden`}><div className="h-full bg-purple-500 rounded-full" style={{ width: `${(stats.members / (stats.totalEntrance || 1)) * 100}%` }}></div></div></div>
+                                <div className="w-full px-6"><div className="flex justify-between mb-2"><span className={`text-xs font-bold ${theme.mutedText}`}>MEMBROS</span><span className="font-black text-wine-500">{stats.members}</span></div><div className={`h-2 ${isLightMode ? 'bg-gray-200' : 'bg-white/5'} rounded-full overflow-hidden`}><div className="h-full bg-wine-500 rounded-full" style={{ width: `${(stats.members / (stats.totalEntrance || 1)) * 100}%` }}></div></div></div>
                             </Card>
                             {/* REMOVIDO CARD KIDS */}
                             <Card className="h-56 md:h-64"><CardTitle icon={<Target size={18} />} title="Evangelismo" color="yellow" /><span className="text-5xl md:text-7xl font-black text-yellow-500">{stats.evangelism.total}</span><span className="text-xs font-bold text-yellow-500/70 uppercase tracking-widest">Alcançados</span></Card>
                         </div>
                         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-                            <Card className="xl:col-span-4 h-[400px] md:h-[500px] !justify-start !items-stretch !p-0 overflow-hidden">
+                            <Card className="xl:col-span-4 h-[400px] md:h-[500px] justify-start! items-stretch! p-0! overflow-hidden">
                                 <div className={`p-6 ${isLightMode ? 'bg-gray-50' : 'bg-[#250833]'} border-b ${theme.cardBorder} flex items-center gap-2`}><Zap className="text-yellow-500" size={18} /><span className={`font-bold text-sm ${theme.text}`}>RAIO-X DETALHADO</span></div>
-                                <div className="overflow-y-auto p-4 space-y-3 h-full rounded-b-[1.5rem] no-scrollbar">
+                                <div className="overflow-y-auto p-4 space-y-3 h-full rounded-b-3xl no-scrollbar">
                                     {stats.checkpointsList.map((cp: CheckpointData) => (
                                         <div key={cp.name} className={`flex justify-between items-center p-4 rounded-xl border ${isLightMode ? 'bg-white border-gray-100 hover:bg-gray-50' : 'bg-white/5 border-white/5 hover:bg-white/10'} transition-colors`}>
                                             <div><span className={`block text-xs font-bold ${theme.mutedText} uppercase tracking-wider`}>{cp.name}</span><span className={`text-[10px] ${theme.mutedText} mt-1 block`}>{cp.visitor || 0} Visitantes</span></div>
@@ -350,15 +350,15 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
 
                                 // Mapeamento FOCADO e ATUALIZADO
                                 if (nameLower.includes('evangelismo') || nameLower.includes('kombi')) {
-                                    icon = Target; color = "text-yellow-500"; borderColor = "!border-l-yellow-500";
+                                    icon = Target; color = "text-yellow-500"; borderColor = "border-l-yellow-500!";
                                 } else if (nameLower.includes('profétic') || nameLower.includes('profetic')) {
-                                    icon = Zap; color = "text-purple-500"; borderColor = "!border-l-purple-500";
+                                    icon = Zap; color = "text-wine-500"; borderColor = "border-l-wine-500!";
                                 } else if (nameLower.includes('mártires') || nameLower.includes('martires')) {
-                                    icon = Crown; color = "text-red-600"; borderColor = "!border-l-red-600";
+                                    icon = Crown; color = "text-red-600"; borderColor = "border-l-red-600!";
                                 } else if (nameLower.includes('recepção') || nameLower.includes('entrada')) {
-                                    icon = Home; color = "text-blue-500"; borderColor = "!border-l-blue-500";
+                                    icon = Home; color = "text-blue-500"; borderColor = "border-l-blue-500!";
                                 } else if (nameLower.includes('loja')) {
-                                    icon = Briefcase; color = "text-emerald-500"; borderColor = "!border-l-emerald-500";
+                                    icon = Briefcase; color = "text-emerald-500"; borderColor = "border-l-emerald-500!";
                                 }
 
                                 const Icon = icon;
@@ -376,7 +376,7 @@ export const DashboardEvento = ({ isLightMode, data }: { isLightMode: boolean, d
                                                 <span className={`text-xl font-bold ${color}`}>{dept.visitor}</span>
                                                 <span className={`text-[10px] uppercase font-bold opacity-50 ${theme.mutedText}`}>Visitantes</span>
                                             </div>
-                                            <div className="w-[1px] bg-gray-300 dark:bg-white/10 mx-2"></div>
+                                            <div className="w-px bg-gray-300 dark:bg-white/10 mx-2"></div>
                                             <div className="flex flex-col">
                                                 <span className={`text-xl font-bold ${color}`}>{dept.member}</span>
                                                 <span className={`text-[10px] uppercase font-bold opacity-50 ${theme.mutedText}`}>Membros</span>

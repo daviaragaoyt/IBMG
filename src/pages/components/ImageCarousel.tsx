@@ -27,7 +27,7 @@ export const ImageCarousel = ({ images, productName, onClick, className = "" }: 
                 <>
                     <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black/20 hover:bg-black/50 text-white rounded-full z-20 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all active:scale-90"><ChevronLeft size={18} /></button>
                     <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black/20 hover:bg-black/50 text-white rounded-full z-20 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all active:scale-90"><ChevronRight size={18} /></button>
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20 px-2 py-1 rounded-full bg-black/20 backdrop-blur-sm pointer-events-none">
+                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20 px-2 py-1 rounded-full bg-black/20 backdrop-blur-xs pointer-events-none">
                         {validImages.map((_: any, idx: number) => (<div key={idx} className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${idx === activeIndex ? 'bg-white scale-125 w-3' : 'bg-white/50'}`} />))}
                     </div>
                 </>

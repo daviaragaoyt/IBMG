@@ -5,7 +5,7 @@ export const DashboardExecutiveView = ({ data, isLightMode }: any) => {
     const { salesStats, meetingStats, consolidationCount, manualCount, scannerCount } = data || {};
 
     // Tema condicional para este bloco
-    const bgCard = isLightMode ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#1A0524] border-white/10 text-white';
+    const bgCard = isLightMode ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#2B1015] border-white/10 text-white';
     const textSub = isLightMode ? 'text-slate-500' : 'text-slate-400';
 
     const categoryData = [
@@ -26,7 +26,7 @@ export const DashboardExecutiveView = ({ data, isLightMode }: any) => {
                     <TrendingUp size={20} /> Financeiro
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="p-6 rounded-3xl bg-gradient-to-br from-purple-600 to-blue-700 text-white shadow-lg relative overflow-hidden">
+                    <div className="p-6 rounded-3xl bg-linear-to-br from-wine-600 to-blue-700 text-white shadow-lg relative overflow-hidden">
                         <TrendingUp className="absolute top-4 right-4 opacity-30" size={40} />
                         <p className="text-sm font-bold opacity-80 mb-1">Total de Vendas</p>
                         <h2 className="text-4xl font-black">
@@ -89,7 +89,7 @@ export const DashboardExecutiveView = ({ data, isLightMode }: any) => {
             {/* GRÁFICOS */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className={`p-6 rounded-3xl shadow-lg border ${bgCard}`}>
-                    <h3 className="font-bold mb-6 flex items-center gap-2"><ShoppingBag size={18} className="text-purple-500" /> Receita por Setor</h3>
+                    <h3 className="font-bold mb-6 flex items-center gap-2"><ShoppingBag size={18} className="text-wine-500" /> Receita por Setor</h3>
                     <div className="h-64 w-full">
                         <ResponsiveContainer width="100%" height="100%">
                             <PieChart>
