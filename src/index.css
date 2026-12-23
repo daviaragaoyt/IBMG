@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
-/* motion-reduce: segue a escolha feita no site (src/lib/movimento.ts) */
-@custom-variant motion-reduce (&:is(.menos-movimento *));
+/* Animações sempre ligadas: motion-reduce nunca vale (ver src/lib/movimento.ts) */
+@custom-variant motion-reduce (&:is(.nunca-reduzir *));
 
 @theme {
   --color-wine-50: #fbf3f3;
@@ -749,10 +749,3 @@ body.light-mode .numero-sorteado-display {
 .meia-volta { animation: meia-volta 7s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
 .pulsar { animation: pulsar 3.6s ease-in-out infinite; }
 .quicar { animation: quicar 5s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
-
-.menos-movimento {
-  .revelar { opacity: 1; transform: none; transition: none; }
-  .pincelada, .passeio-a, .passeio-b, .meia-volta, .pulsar, .quicar { animation: none; }
-  a[data-glass-host]:hover svg { animation: none; }
-  .onda-botao { display: none; }
-}

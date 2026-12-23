@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { sistemaReduz, animacoesLigadas, alternarAnimacoes } from '../lib/movimento';
 
 interface NavbarProps {
     isLightMode: boolean;
@@ -53,14 +52,6 @@ export const Navbar = ({ isLightMode, toggleTheme }: NavbarProps) => {
                     <li><Link to="/sorteio-numeros" onClick={closeMenu} className={`text-lg md:text-base transition-colors ${isActive('/sorteio-numeros')}`}>Sortear Número</Link></li>
                     <li><Link to="/bingo" onClick={closeMenu} className={`text-lg md:text-base transition-colors ${isActive('/bingo')}`}>Bingo</Link></li>
                     <li><Link to="/encheivos" onClick={closeMenu} className="bg-wine-700 text-[#F6C77B] px-5 py-1.5 rounded-full shadow-sm hover:shadow-lg hover:bg-wine-600 transition-all transform hover:scale-105 text-xl leading-none" style={{ fontFamily: '"Kaushan Script", cursive' }}>Enchei-vos</Link></li>
-                    {/* Só aparece para quem tem "reduzir movimento" ligado no sistema */}
-                    {sistemaReduz && (
-                        <li>
-                            <button onClick={alternarAnimacoes} className="px-3 h-10 rounded-full border border-white/20 text-sm text-white hover:bg-white/10">
-                                {animacoesLigadas ? 'Pausar animações' : '✨ Ativar animações'}
-                            </button>
-                        </li>
-                    )}
                     {/* Botão de Tema */}
                     <li>
                         <button
